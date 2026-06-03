@@ -1,0 +1,25 @@
+# Utility libraries
+numpy 
+pandas 
+
+# face recognition
+scikit-learn
+dlib-bin
+# python - pip install dlib-20.0.99-cp313-cp313-win_amd64.whl
+
+# install direct sources from github
+# It install our models and because of that we can detect our face vectors
+git+https://github.com/ageitgey/face_recognition_models
+setuptools<70.0.0
+
+# Libraries for database
+supabase # provide database 
+bcrypt # provide hashing and verifcation
+
+# Libraries for qr code
+segno 
+# provide image reading and writing 
+pillow 
+
+# provide framework for app dev
+streamlit
