@@ -4,8 +4,16 @@ from src.Screens.teacher_screen import teacher_screen
 from src.Screens.student_screen import student_screen
 
 def main():
-    home_screen()
-    teacher_screen()
-    student_screen()
+    
+    if 'login_type' not in st.session_state:
+        st.session_state['login_type'] = 'None'
+    
+    match st.session_state['login_type']:
+        case 'teacher':
+            teacher_screen()
+        case 'student':
+            student_screen()
+        case 'None':
+            home_screen()
 
 main()    
