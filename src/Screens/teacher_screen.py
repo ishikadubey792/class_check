@@ -1,8 +1,5 @@
-from sympy import false
 from src.database.config import supabase
 from src.pipelines.face_pipeline import predict_attandance
-from PIL.Image import enum
-from pandas.core.ops.docstrings import key
 import streamlit as st
 from src.components.footer import footer_dashboard
 from src.ui.base_layout import style_background_dashboard , style_base_layout

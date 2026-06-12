@@ -8,7 +8,7 @@ def main():
 
     st.set_page_config(
         page_title='SnapClass - Making Attendance Smarter and Easier',
-        page_icon='src/images/logo.png',
+        page_icon='src/images/class_check_logo.png',
     )
     
     if 'login_type' not in st.session_state:

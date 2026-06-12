@@ -48,12 +48,18 @@ def style_base_layout():
     <style>
 
         /* Google Fonts Import */
-        @import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Outfit:wght@100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
         /* Hide Streamlit UI */
         #MainMenu, header, footer {
             visibility: hidden;
+        }
+
+        /* Prevent fading / blurring during rerun loading */
+        div[data-testid="stAppViewBlockContainer"], .element-container {
+            opacity: 1 !important;
+            filter: none !important;
+            transition: none !important;
         }
 
         .block-container{

@@ -1,5 +1,6 @@
 import bcrypt
 from src.database.config import supabase
+import streamlit as st
 
 
 def hash_pass(password):
@@ -30,6 +31,7 @@ def teacher_login(username,password):
             return teacher    
     return None
 
+@st.cache_data(ttl=300)
 def get_all_students():
     response = supabase.table("students").select("*").execute()
     return response.data   
@@ -42,6 +44,7 @@ def create_student(new_name,face_embedding,voice_embedding=None):
     }
 
     response = supabase.table("students").insert(data).execute()
+    st.cache_data.clear()
     return response.data
 
 def create_subject(subject_code,name,section,teacher_id):
@@ -53,12 +56,14 @@ def create_subject(subject_code,name,section,teacher_id):
     }
 
     response = supabase.table("subjects").insert(data).execute()
+    st.cache_data.clear()
     return response.data
 
 def check_subject_exists(sub_id):
     response = supabase.table("subjects").select("subject_id").eq("subject_id", sub_id).execute()
     return len(response.data) > 0
 
+@st.cache_data(ttl=300)
 def get_teacher_subjects(teacher_id):
     response = supabase.table("subjects").select("*, subject_students(count),attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
     subjects = response.data
@@ -88,16 +93,20 @@ def enroll_student_to_subject(student_id,subject_id):
     }
 
     response = supabase.table("subject_students").insert(data).execute()
+    st.cache_data.clear()
     return response.data
 
 def unenroll_student_to_subject(student_id,subject_id):
     response = supabase.table("subject_students").delete().eq('student_id',student_id).eq('subject_id',subject_id).execute()
+    st.cache_data.clear()
     return response.data
 
+@st.cache_data(ttl=300)
 def get_student_subjects(student_id):
     response = supabase.table("subject_students").select("*,subjects(*, teachers(*))").eq("student_id", student_id).execute()
     return response.data
 
+@st.cache_data(ttl=300)
 def get_student_attendance(student_id):
     response = supabase.table("attendance_logs").select("*,subjects(*)").eq("student_id", student_id).execute()
     return response.data
@@ -105,8 +114,10 @@ def get_student_attendance(student_id):
 
 def create_attendance(logs):
     response = supabase.table("attendance_logs").insert(logs).execute()
+    st.cache_data.clear()
     return response.data
 
+@st.cache_data(ttl=300)
 def get_attendance_for_teacher(teacher_id):
     response = supabase.table("attendance_logs").select("*,subjects!inner(*)").eq("subjects.teacher_id", teacher_id).execute()
     return response.data    
