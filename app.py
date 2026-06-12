@@ -5,6 +5,11 @@ from src.Screens.student_screen import student_screen
 from src.components.auto_enroll_dialog import auto_enroll_dialog
 
 def main():
+
+    st.set_page_config(
+        page_title='SnapClass - Making Attendance Smarter and Easier',
+        page_icon='src/images/logo.png',
+    )
     
     if 'login_type' not in st.session_state:
         st.session_state['login_type'] = 'None'
@@ -19,7 +24,6 @@ def main():
     
     # Capture join_code in session state to survive widget/rerun refreshes
     join_code = st.query_params.get('join_code') or st.query_params.get('join-code')
-    st.write(f"DEBUG: query_params={dict(st.query_params)}, is_logged_in={st.session_state.get('is_logged_in')}, student_data={'student_data' in st.session_state}, pending_join_code={st.session_state.get('pending_join_code')}")
     if join_code:
         st.session_state.pending_join_code = join_code
         if st.session_state.get('login_type') != 'student':

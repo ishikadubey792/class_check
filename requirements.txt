@@ -1,3 +1,6 @@
+# provide framework for app dev
+streamlit
+
 # Utility libraries
 numpy 
 pandas 
@@ -21,8 +24,6 @@ segno
 # provide image reading and writing 
 pillow 
 
-# provide framework for app dev
-streamlit
 
 librosa
 resemblyzer

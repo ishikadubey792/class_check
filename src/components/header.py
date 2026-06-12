@@ -22,7 +22,7 @@ def header_dashboard():
 
         <div style="display: flex; justify-content: center; align-items: center; gap:10px">
             <img src="{logo_url}" style="height: 85px"/>
-            <h2 style="text-align: left; color: #5865F2; margin:0; position:relative;top:15px">Snap<br/>Class</h2>
+            <h2 style="text-align: left; color: #5865F2;">Snap<br/>Class</h2>
         </div>
         
     """, unsafe_allow_html=True)    
