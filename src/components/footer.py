@@ -1,6 +1,10 @@
 import streamlit as st
 
 def footer_home():
+    """
+    Renders the footer component for the main landing page.
+    Utilizes inline HTML styling designed to match the dark background layout theme.
+    """
     st.markdown(f""" 
         <div style="margin-top: 3.5rem; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
              <p style="color: #FFFFFF; font-weight: 700; font-size: 0.95rem; margin: 0; letter-spacing: 1px;">
@@ -12,8 +16,11 @@ def footer_home():
         </div>
     """, unsafe_allow_html=True)    
 
-
 def footer_dashboard():
+    """
+    Renders the footer component for dashboard view screens.
+    Utilizes inline HTML styling customized to contrast with the light dashboard design layout.
+    """
     st.markdown(f""" 
         <div style="margin-top: 3.5rem; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
              <p style="color: #5865F2; font-weight: 700; font-size: 0.95rem; margin: 0; letter-spacing: 1px;">
